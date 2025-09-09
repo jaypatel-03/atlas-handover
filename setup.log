@@ -1,0 +1,345 @@
+Setup Log
+User: opmd
+01/08/2025
+
+TODO:
+- labRemote errors
+- Docker
+- Hardware interlock (uname + pwd)
+- Install cable drivers for Xilinx
+- Install kernel drivers
+- Flash Yarr firmware
+- Add Xilinx and Vivado licence
+
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+
+
+Installed vscode from rpm [148 MB]
+
+Added venv
+
+Changed bashrc
+
+****************************
+Install database tools
+
+
+git clone https://gitlab.cern.ch/atlas-itk/pixel/module/module-qc-database-tools.git
+[5.82 MiB]
+
+cd module-qc-database-tools
+python –m pip install .
+Building wheels for collected packages: module-qc-database-tools
+  Building wheel for module-qc-database-tools (pyproject.toml) ... done
+  Created wheel for module-qc-database-tools: filename=module_qc_database_tools-2.7.2-py3-none-any.whl size=148592 sha256=3561a154e597b6022da5b3f5ce2c86ab55fa3786d6563af3b954dc283a1b0a34
+  Stored in directory: /home/opmd/.cache/pip/wheels/e1/92/e0/3aa2ba43a4108560f1810996934f93fc598a30eccc395d620c
+Successfully built module-qc-database-tools.
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976796,30056,7946740,1%,/dev/shm
+tmpfs,3190720,18048,3172672,1%,/run
+efivarfs,192,62,126,33%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7434272,59609056,12%,/
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvar,33488896,2138668,31350228,7%,/var
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+/dev/mapper/VGos-LVvarlog,33488896,289460,33199436,1%,/var/log
+/dev/mapper/VGos-LVhome,276484196,6584712,269899484,3%,/home
+tmpfs,1595356,920,1594436,1%,/run/user/19191
+
+****************************
+Measurement tools
+
+git clone https://gitlab.cern.ch/atlas-itk/pixel/module/module-qc-tools.git
+[7.27 MiB]
+
+cd module-qc-tools
+python –m pip install .
+
+Building wheels for collected packages: module-qc-tools
+  Building wheel for module-qc-tools (pyproject.toml) ... done
+  Created wheel for module-qc-tools: filename=module_qc_tools-2.6.1.dev1-py3-none-any.whl size=146937 sha256=39386090f0c87a49479f357601151f95b6d7c635f31282d52c45cc53bfbe57df
+  Stored in directory: /home/opmd/.cache/pip/wheels/22/f9/49/1cb1c0f318f96c7d2fd1fa020d81c46567e3f84c3fe114e56d
+Successfully built module-qc-tools
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976796,29992,7946804,1%,/dev/shm
+tmpfs,3190720,18048,3172672,1%,/run
+efivarfs,192,62,126,33%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7434272,59609056,12%,/
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvar,33488896,2138668,31350228,7%,/var
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+/dev/mapper/VGos-LVvarlog,33488896,289460,33199436,1%,/var/log
+/dev/mapper/VGos-LVhome,276484196,6643964,269840232,3%,/home
+tmpfs,1595356,920,1594436,1%,/run/user/19191
+
+***********************
+labRemote
+cd ~/Module_QC
+git clone –recursive https://gitlab.cen.ch/berkeley/labRemote.git
+
+(py3_venv) [opmd@pplxdaq27 build]$ cmake3 ..
+-- The C compiler identification is GNU 11.5.0
+-- The CXX compiler identification is GNU 11.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Could NOT find libgclib (missing: LIBGCLIB_LIBRARY LIBGCLIB_INCLUDE_DIR) 
+-- Could NOT find libftdi1 (missing: LIBFTDI1_LIBRARY LIBFTDI1_INCLUDE_DIR) 
+-- Could NOT find libmpsse (missing: LIBMPSSE_LIBRARY LIBMPSSE_INCLUDE_DIR) 
+-- Disabling FTDI code due to missing libftdi1 or libmpsse:
+--   LIBFTDI1_FOUND = FALSE
+--   LIBMPSSE_FOUND = FALSE
+-- Could NOT find libgpib (missing: LIBGPIB_LIBRARY LIBGPIB_INCLUDE_DIR) 
+-- Disabling linux-GPIB code due to missing libgpib (LIBGPIB_FOUND = FALSE)
+-- Using the single-header code from /home/opmd/Module_QC/labRemote/src/exts/nlohmann_json/single_include/
+CMake Warning (dev) at src/exts/json-schema-validator/CMakeLists.txt:18 (option):
+  Policy CMP0077 is not set: option() honors normal variables.  Run "cmake
+  --help-policy CMP0077" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+  For compatibility with older versions of CMake, option is clearing the
+  normal variable 'BUILD_TESTS'.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found nlohmann_json::nlohmann_json-target - linking with it
+-- Found influxdbcpp: /home/opmd/Module_QC/labRemote/src/exts/influxdb-cpp  
+-- Skipping GPIBNICom due to missing libgpib (LIBGPIB_FOUND = FALSE)
+-- Skipping FTDICom due to missing libftdi1 or libmpsse
+--  libftdi1 = FALSE
+--  libmpsse = FALSE
+-- Could NOT find libps6000 (missing: LIBPS6000_LIBRARY LIBPS6000_INCLUDE_DIR) 
+-- Disabling libScope due to missing libps6000 (LIBPS6000_FOUND = FALSE)
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Configuring done (0.8s)
+CMake Warning (dev) at src/examples/CMakeLists.txt:38 (add_executable):
+  Policy CMP0115 is not set: Source file extensions must be explicit.  Run
+  "cmake --help-policy CMP0115" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  File:
+
+    /home/opmd/Module_QC/labRemote/src/examples/devcomuino_example.cpp
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Generating done (0.1s)
+-- Build files have been written to: /home/opmd/Module_QC/labRemote/build
+
+Built with no errors 
+
+Copied json across
+
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976796,17692,7959104,1%,/dev/shm
+tmpfs,3190720,22544,3168176,1%,/run
+efivarfs,192,62,126,33%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7434272,59609056,12%,/
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvar,33488896,2154212,31334684,7%,/var
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+/dev/mapper/VGos-LVvarlog,33488896,290784,33198112,1%,/var/log
+/dev/mapper/VGos-LVhome,276484196,6669700,269814496,3%,/home
+tmpfs,1595356,916,1594440,1%,/run/user/19191
+
+*********************************
+Analysis tools
+
+
+git clone https://gitlab.cern.ch/atlas-itk/pixel/module/module-qc-analysis-tools.git
+[101.40 MiB]
+
+cd module-qc-analysis-tools
+python –m pip install .
+
+Building wheels for collected packages: module-qc-analysis-tools
+  Building wheel for module-qc-analysis-tools (pyproject.toml) ... done
+  Created wheel for module-qc-analysis-tools: filename=module_qc_analysis_tools-2.6.2.dev7-py3-none-any.whl size=169274 sha256=faeb9103b3f9a25e36e3551979e6f35520e6fdb04570e861d0ae13b9bdd996df
+  Stored in directory: /home/opmd/.cache/pip/wheels/db/7b/91/53d53dba83f096908827dbe1e69072a95be58e36abc6fa5a8d
+Successfully built module-qc-analysis-tools
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976796,30940,7945856,1%,/dev/shm
+tmpfs,3190720,22544,3168176,1%,/run
+efivarfs,192,62,126,33%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7434272,59609056,12%,/
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvar,33488896,2154212,31334684,7%,/var
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+/dev/mapper/VGos-LVvarlog,33488896,290784,33198112,1%,/var/log
+/dev/mapper/VGos-LVhome,276484196,7581776,268902420,3%,/home
+tmpfs,1595356,916,1594440,1%,/run/user/19191
+
+********************************************
+localDB
+
+sudo dnf -y install dnf-plugins-core
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+
+
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Download size: 39 MB
+Intalled size: 170 MB
+
+Added to group
+
+sudo systemctl enable --now docker
+> Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+
+docker run -d --rm -p 27017:27017 -v ${PWD}/data/mongodb:/data/db --name mongodb --net web mongo:latest
+>docker: Error response from daemon: failed to set up container networking: network web not found
+
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976792,16732,7960060,1%,/dev/shm
+tmpfs,3190720,9892,3180828,1%,/run
+efivarfs,192,63,125,34%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7608340,59434988,12%,/
+/dev/mapper/VGos-LVhome,276484196,7497932,268986264,3%,/home
+/dev/mapper/VGos-LVvar,33488896,3054024,30434872,10%,/var
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvarlog,33488896,293408,33195488,1%,/var/log
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+tmpfs,1595356,888,1594468,1%,/run/user/19191
+
+docker network create web
+>f1288e35cf7b2330c307a7b991bb6082a84e9dab583000f47f03456181e62556
+
+[opmd@pplxdaq27 Module_QC]$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+c9fcbb4a9ded   bridge    bridge    local
+34a637704d40   host      host      local
+bca50a06e25a   none      null      local
+f1288e35cf7b   web       bridge    local
+
+[opmd@pplxdaq27 Module_QC]$ docker run -d --rm -p 27017:27017 -v ${PWD}/data/mongodb:/data/db --name mongodb --net web mongo:latest
+44482fd268aede6cccbdb4fb6820c09c2513c34b643f59ee74f8516127adb1a7
+
+[opmd@pplxdaq27 Module_QC]$ docker run -d --rm -p 8080:5000  --name localdb --net web gitlab-registry.cern.ch/yarr/localdb-tools/viewer:v2-2-30 --host=mongodb -p 27017:27017 --db=localdb --use
+rname=admin --password=password --userdb=localdbtools --fhost=0.0.0.0 --fport=5000
+Unable to find image 'gitlab-registry.cern.ch/yarr/localdb-tools/viewer:v2-2-30' locally
+docker: Error response from daemon: manifest for gitlab-registry.cern.ch/yarr/localdb-tools/viewer:v2-2-30 not found: manifest unknown: manifest unknown
+
+Run 'docker run --help' for more information
+
+TODO
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976792,33088,7943704,1%,/dev/shm
+tmpfs,3190720,9960,3180760,1%,/run
+efivarfs,192,63,125,34%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7608340,59434988,12%,/
+/dev/mapper/VGos-LVhome,276484196,7708764,268775432,3%,/home
+/dev/mapper/VGos-LVvar,33488896,3054108,30434788,10%,/var
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvarlog,33488896,291612,33197284,1%,/var/log
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+tmpfs,1595356,888,1594468,1%,/run/user/19191
+
+***************************
+icicle
+
+Already had clone
+pip install -e .
+sudo usermod -aG dialout $USER
+Restart
+
+***************************
+Yarr
+
+cmake3
+make -j4
+make install
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976788,30036,7946752,1%,/dev/shm
+tmpfs,3190716,9876,3180840,1%,/run
+efivarfs,192,63,125,34%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7607808,59435520,12%,/
+/dev/mapper/VGos-LVvar,33488896,3054092,30434804,10%,/var
+/dev/mapper/VGos-LVhome,276484196,10353692,266130504,4%,/home
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvarlog,33488896,292044,33196852,1%,/var/log
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+tmpfs,1595356,108,1595248,1%,/run/user/19191
+
+****************
+Vivado
+
+AMD pwd: WMHWYTUF?&!f9x-
+
+Install:
+Vivado
+Vivado ML Enterprise
+Tick all under Vivado Design Suite
+Add "Starter kit" device
+
+"Run installLibs.sh under /home/opmd/Vivado/2025.1/Vivado/scripts
+Installed Successfully
+
+Filesystem,1K-blocks,Used,Available,Use%,Mounted,on
+devtmpfs,4096,0,4096,0%,/dev
+tmpfs,7976788,29972,7946816,1%,/dev/shm
+tmpfs,3190716,9896,3180820,1%,/run
+efivarfs,192,63,125,34%,/sys/firmware/efi/efivars
+/dev/mapper/VGos-LVroot,67043328,7612604,59430724,12%,/
+/dev/mapper/VGos-LVvar,33488896,3058192,30430704,10%,/var
+/dev/mapper/VGos-LVhome,276484196,72150460,204333736,27%,/home
+/dev/sda2,2031616,452712,1578904,23%,/boot
+/dev/mapper/VGos-LVvarlog,33488896,296736,33192160,1%,/var/log
+/dev/sda1,2093040,7220,2085820,1%,/boot/efi
+tmpfs,1595356,900,1594456,1%,/run/user/19191
+******************************
+Xilinx
+Xilinx_ISE_DS_Lin_14.7_1015_1.tar [16.5 GB]
+
+Installing Lab Tools 
+- Check Aquire/Manage a License Key.
+- Uncheck Install cable drivers (does not work, use the method outlined below) – Saves you having to okay the dialog when it eventually fails! (see image below)
+- Check Enable WebTalk (stops it complaining if you use WebPACK).
+mkdir ~/Xilinx
+
+Install Location(s):
+/home/opmd/Xilinx/14.7/LabTools
+Edition : Lab Tools - Standalone Installation
+Option: Acquire or Manage a License Key
+
+ISE DS Common
+Install Location: /home/opmd/Xilinx/14.7/LabTools/common
+Module: ISE DS Common
+
+Lab Tools
+Install Location: /home/opmd/Xilinx/14.7/LabTools/LabTools
+Module: Standalone Lab Tools
+Option: Configure WebTalk
+Option: Enable WebTalk to send software, IP and device usage statistics to Xilinx (Always enabled for WebPACK license)
+
+The environment variables are written to settings[32|64].(c)sh at "/home/opmd/Xilinx/14.7/LabTools". To launch the Xilinx tools, first source the settings script:
+
+C-shell 64 bit environment...
+source /home/opmd/Xilinx/14.7/LabTools/settings64.csh
+
+Shell, Bash shell, Korn Shell 64 bit environment...
+. /home/opmd/Xilinx/14.7/LabTools/settings64.sh
+
+C-shell 32 bit environment...
+source /home/opmd/Xilinx/14.7/LabTools/settings32.csh
+
+Shell, Bash shell, Korn Shell 32 bit environment...
+. /home/opmd/Xilinx/14.7/LabTools/settings32.sh
+
